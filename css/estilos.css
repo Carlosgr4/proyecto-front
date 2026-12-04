@@ -1,4 +1,4 @@
-/* estilos.css - estilos de index.html (login) y app.html (CRUD) */
+/* estilos.css - estilos de index.html y app.html */
 
 :root {
   --azul: #2563eb;
@@ -15,7 +15,6 @@
   box-sizing: border-box;
 }
 
-/* sin esto, los elementos con "hidden" se siguen viendo cuando tienen display propio */
 [hidden] {
   display: none !important;
 }
@@ -33,8 +32,6 @@ h2,
 h3 {
   margin: 0;
 }
-
-/* ---------- formularios ---------- */
 
 .campo {
   margin-bottom: 1rem;
@@ -73,12 +70,10 @@ textarea:focus {
   border-color: var(--azul);
 }
 
-/* el campo que tiene error se marca en rojo */
 .con-error {
   border-color: var(--rojo) !important;
 }
 
-/* el mensaje de error de cada campo, debajo del input */
 .error {
   display: block;
   min-height: 1.1rem;
@@ -108,8 +103,6 @@ textarea:focus {
   grid-template-columns: 1fr 1fr;
   gap: 0.8rem;
 }
-
-/* ---------- botones ---------- */
 
 .boton {
   padding: 0.55rem 1rem;
@@ -162,8 +155,6 @@ textarea:focus {
   gap: 0.6rem;
 }
 
-/* ---------- mensajes generales ---------- */
-
 .mensaje {
   margin: 0 0 1rem;
   padding: 0.7rem 1rem;
@@ -182,8 +173,6 @@ textarea:focus {
   background: #fee2e2;
   border: 1px solid #fca5a5;
 }
-
-/* ---------- página de login ---------- */
 
 .pagina-login {
   display: flex;
@@ -237,8 +226,6 @@ textarea:focus {
   color: var(--azul);
   border-bottom-color: var(--azul);
 }
-
-/* ---------- página de tareas ---------- */
 
 .barra {
   display: flex;
@@ -316,8 +303,6 @@ textarea:focus {
   text-align: center;
   color: var(--gris);
 }
-
-/* ---------- cada tarea ---------- */
 
 .lista {
   margin: 0;
@@ -405,8 +390,6 @@ textarea:focus {
   display: flex;
   gap: 0.4rem;
 }
-
-/* ---------- pantallas chicas ---------- */
 
 @media (max-width: 800px) {
   .columnas {

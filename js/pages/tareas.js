@@ -1,5 +1,5 @@
-// tareas.js - la página app.html (el CRUD): aquí va todo el DOM y los eventos.
-// Los fetch están en services/tareas.service.js.
+// tareas.js - página de tareas
+
 import { haySesion, leerDatosToken, cerrarSesion } from "../sesion.js";
 import {
   listarTareas,
@@ -16,7 +16,6 @@ import {
   ocultarMensaje,
 } from "./formularios.js";
 
-// ----- elementos del HTML -----
 const textoUsuario = document.querySelector("#usuario-actual");
 const botonSalir = document.querySelector("#btn-salir");
 const mensaje = document.querySelector("#mensaje");
@@ -30,10 +29,8 @@ const avisoLista = document.querySelector("#aviso-lista");
 const contador = document.querySelector("#contador");
 const filtro = document.querySelector("#filtro");
 
-let tareas = []; // la lista que llegó de la API
-let temporizador = null; // para esconder el mensaje a los pocos segundos
-
-// ----- mensajes y errores -----
+let tareas = [];
+let temporizador = null;
 
 function avisar(texto, tipo) {
   mostrarMensaje(mensaje, texto, tipo);
@@ -41,27 +38,20 @@ function avisar(texto, tipo) {
   temporizador = setTimeout(() => ocultarMensaje(mensaje), tipo === "error" ? 6000 : 3500);
 }
 
-// errores que no son de un campo del formulario
 function manejarError(error) {
-  // 401: el token venció (o no sirve), toca volver a iniciar sesión
   if (error.estado === 401) {
     cerrarSesion();
     location.href = "index.html?vencida=1";
     return;
   }
-  // 403 (no eres admin), 404, 500, API apagada...: muestro el mensaje de la API
   avisar(error.message, "error");
 }
 
-// ----- fechas -----
-
-// "2026-12-10" -> "10/12/2026" (separo el texto, sin usar Date para evitar problemas de zona horaria)
 function formatearFecha(texto) {
   const [anio, mes, dia] = texto.split("-");
   return `${dia}/${mes}/${anio}`;
 }
 
-// la fecha de hoy como "AAAA-MM-DD" para comparar con fecha_limite
 function hoy() {
   const ahora = new Date();
   const mes = String(ahora.getMonth() + 1).padStart(2, "0");
@@ -69,22 +59,16 @@ function hoy() {
   return `${ahora.getFullYear()}-${mes}-${dia}`;
 }
 
-// ----- lista de tareas -----
-
-// crea los elementos de una tarea con createElement y textContent
-// (así si alguien escribe HTML en el título, se ve como texto y no se ejecuta)
 function crearElementoTarea(tarea) {
   const item = document.createElement("li");
   item.className = tarea.completada ? "tarea completada" : "tarea";
 
-  // casilla para marcar como completada (PATCH)
   const casilla = document.createElement("input");
   casilla.type = "checkbox";
   casilla.checked = tarea.completada;
   casilla.title = "Marcar como completada";
   casilla.addEventListener("change", () => cambiarCompletada(tarea, casilla));
 
-  // título, descripción y etiquetas
   const cuerpo = document.createElement("div");
   cuerpo.className = "cuerpo";
 
@@ -112,7 +96,6 @@ function crearElementoTarea(tarea) {
     fecha.className = "etiqueta";
     fecha.textContent = `Vence: ${formatearFecha(tarea.fecha_limite)}`;
 
-    // si ya pasó la fecha y no está completada, la marco como vencida
     if (!tarea.completada && tarea.fecha_limite < hoy()) {
       fecha.classList.add("vencida");
       fecha.textContent += " (vencida)";
@@ -121,7 +104,6 @@ function crearElementoTarea(tarea) {
   }
   cuerpo.append(etiquetas);
 
-  // botones de editar y eliminar
   const acciones = document.createElement("div");
   acciones.className = "acciones";
 
@@ -143,14 +125,13 @@ function crearElementoTarea(tarea) {
   return item;
 }
 
-// dibuja la lista según el filtro que esté escogido
 function mostrarTareas() {
   const estado = filtro.value;
 
   const visibles = tareas.filter((tarea) => {
     if (estado === "pendientes") return !tarea.completada;
     if (estado === "completadas") return tarea.completada;
-    return true; // "todas"
+    return true;
   });
 
   lista.replaceChildren(...visibles.map(crearElementoTarea));
@@ -163,7 +144,6 @@ function mostrarTareas() {
       : "No hay tareas con ese filtro.";
 }
 
-// GET /tareas
 async function cargarTareas() {
   try {
     tareas = await listarTareas();
@@ -175,9 +155,6 @@ async function cargarTareas() {
   }
 }
 
-// ----- formulario (crear y editar) -----
-
-// deja el formulario como al principio: modo "nueva tarea"
 function prepararFormulario() {
   formulario.reset();
   limpiarErrores(formulario);
@@ -187,7 +164,6 @@ function prepararFormulario() {
   botonCancelar.hidden = true;
 }
 
-// click en "Editar": pido la tarea a la API (GET /tareas/:id) y lleno el formulario
 async function editarTarea(id) {
   try {
     const tarea = await obtenerTarea(id);
@@ -208,7 +184,6 @@ async function editarTarea(id) {
     formulario.elements.titulo.focus();
   } catch (error) {
     manejarError(error);
-    // si dio 404 es porque alguien la borró: actualizo la lista
     if (error.estado === 404) {
       cargarTareas();
     }
@@ -217,7 +192,6 @@ async function editarTarea(id) {
 
 botonCancelar.addEventListener("click", prepararFormulario);
 
-// submit: si hay un id guardado es PUT (editar), si no es POST (crear)
 formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   limpiarErrores(formulario);
@@ -234,10 +208,10 @@ formulario.addEventListener("submit", async (evento) => {
 
   try {
     if (campoId.value) {
-      await reemplazarTarea(campoId.value, datos); // PUT
+      await reemplazarTarea(campoId.value, datos);
       avisar("Tarea actualizada", "ok");
     } else {
-      await crearTarea(datos); // POST
+      await crearTarea(datos);
       avisar("Tarea creada", "ok");
     }
 
@@ -247,7 +221,6 @@ formulario.addEventListener("submit", async (evento) => {
     const errores = error.errores || {};
 
     if (error.estado === 400 && Object.keys(errores).length > 0) {
-      // cada mensaje va debajo de su campo
       const sueltos = mostrarErrores(formulario, errores);
       if (sueltos.length > 0) {
         avisar(sueltos.join(". "), "error");
@@ -260,21 +233,17 @@ formulario.addEventListener("submit", async (evento) => {
   }
 });
 
-// ----- completar y eliminar -----
-
-// click en la casilla: PATCH solo con el campo que cambió
 async function cambiarCompletada(tarea, casilla) {
   try {
     const actualizada = await modificarTarea(tarea.id, { completada: casilla.checked });
     tareas = tareas.map((t) => (t.id === actualizada.id ? actualizada : t));
     mostrarTareas();
   } catch (error) {
-    casilla.checked = tarea.completada; // la regreso a como estaba
+    casilla.checked = tarea.completada;
     manejarError(error);
   }
 }
 
-// click en "Eliminar": DELETE (la API solo deja a los admin)
 async function eliminarTarea(tarea) {
   if (!confirm(`¿Seguro que quieres eliminar "${tarea.titulo}"?`)) {
     return;
@@ -287,19 +256,16 @@ async function eliminarTarea(tarea) {
     mostrarTareas();
     avisar("Tarea eliminada", "ok");
 
-    // si justo la estaba editando, limpio el formulario
     if (campoId.value === String(tarea.id)) {
       prepararFormulario();
     }
   } catch (error) {
     manejarError(error);
     if (error.estado === 404) {
-      cargarTareas(); // ya no existía, actualizo la lista
+      cargarTareas();
     }
   }
 }
-
-// ----- al abrir la página -----
 
 filtro.addEventListener("change", mostrarTareas);
 
@@ -314,7 +280,6 @@ function iniciar() {
   cargarTareas();
 }
 
-// sin sesión no se puede estar aquí: de vuelta al login
 if (!haySesion()) {
   location.href = "index.html";
 } else {

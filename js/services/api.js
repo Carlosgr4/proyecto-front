@@ -1,10 +1,8 @@
-// api.js - la función pedir(), que usan todos los services para no repetir el fetch.
-// (es la misma idea de pedir() de la Actividad 2, pero con método, body y token)
+// api.js - función pedir() para los fetch
+
 import { API_URL } from "../config.js";
 import { obtenerToken } from "../sesion.js";
 
-// Error propio: además del mensaje guarda el código de estado (400, 401...)
-// y el objeto "errores" con un mensaje por campo que manda la API.
 export class ErrorApi extends Error {
   constructor(mensaje, estado, errores = {}) {
     super(mensaje);
@@ -13,7 +11,6 @@ export class ErrorApi extends Error {
   }
 }
 
-// opciones: { metodo: "GET", body: {...}, conToken: true }
 export async function pedir(ruta, opciones = {}) {
   const { metodo = "GET", body, conToken = false } = opciones;
 
@@ -33,11 +30,9 @@ export async function pedir(ruta, opciones = {}) {
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    // fetch solo falla así cuando no logra hablar con la API (apagada, otra URL, CORS...)
     throw new ErrorApi("No se pudo conectar con la API. ¿Está encendida?", 0);
   }
 
-  // el DELETE responde 204 y no trae body
   if (respuesta.status === 204) {
     return null;
   }

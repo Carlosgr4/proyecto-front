@@ -17,16 +17,13 @@
   </header>
 
   <main class="contenedor">
-    <!-- mensajes generales: tarea creada, no tienes permiso, API apagada... -->
     <p id="mensaje" class="mensaje" role="status" hidden></p>
 
     <div class="columnas">
 
-      <!-- formulario para crear y editar (el mismo sirve para los dos) -->
       <section class="tarjeta">
         <h2 id="titulo-form">Nueva tarea</h2>
 
-        <!-- sin required ni maxlength a propósito: los errores los devuelve la API -->
         <form id="form-tarea" novalidate>
           <input type="hidden" id="tarea-id">
 
@@ -75,7 +72,6 @@
         </form>
       </section>
 
-      <!-- lista de tareas -->
       <section class="tarjeta">
         <div class="encabezado-lista">
           <h2>Lista de tareas <span id="contador" class="contador"></span></h2>

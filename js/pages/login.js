@@ -1,5 +1,5 @@
-// login.js - la página index.html: iniciar sesión y registrarse (DOM y eventos).
-// Los fetch están en services/auth.service.js.
+// login.js - iniciar sesión y registrarse
+
 import { guardarToken, haySesion } from "../sesion.js";
 import { iniciarSesion, registrar } from "../services/auth.service.js";
 import {
@@ -9,7 +9,6 @@ import {
   ocultarMensaje,
 } from "./formularios.js";
 
-// si ya hay una sesión abierta no tiene sentido ver el login
 if (haySesion()) {
   location.href = "app.html";
 }
@@ -20,7 +19,6 @@ const botonVerLogin = document.querySelector("#ver-login");
 const botonVerRegistro = document.querySelector("#ver-registro");
 const mensaje = document.querySelector("#mensaje");
 
-// muestra un formulario y esconde el otro
 function mostrarFormulario(cual) {
   const esLogin = cual === "login";
 
@@ -34,9 +32,6 @@ function mostrarFormulario(cual) {
   ocultarMensaje(mensaje);
 }
 
-// Cuando la API responde con error:
-//  - si trae "errores" por campo, cada uno va debajo de su campo
-//  - si no (clave incorrecta, API apagada...), el mensaje va arriba del formulario
 function manejarError(error, formulario) {
   const errores = error.errores || {};
 
@@ -54,12 +49,10 @@ function manejarError(error, formulario) {
 botonVerLogin.addEventListener("click", () => mostrarFormulario("login"));
 botonVerRegistro.addEventListener("click", () => mostrarFormulario("registro"));
 
-// si lo mandaron aquí porque el token venció
 if (new URLSearchParams(location.search).has("vencida")) {
   mostrarMensaje(mensaje, "Tu sesión venció, inicia sesión otra vez", "error");
 }
 
-// ----- iniciar sesión -----
 formLogin.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   limpiarErrores(formLogin);
@@ -82,7 +75,6 @@ formLogin.addEventListener("submit", async (evento) => {
   }
 });
 
-// ----- crear cuenta -----
 formRegistro.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   limpiarErrores(formRegistro);
@@ -97,7 +89,6 @@ formRegistro.addEventListener("submit", async (evento) => {
 
     await registrar(email, password);
 
-    // la cuenta se creó: paso al login con el correo ya escrito
     formRegistro.reset();
     mostrarFormulario("login");
     formLogin.elements.email.value = email;
