@@ -1,0 +1,424 @@
+/* estilos.css - estilos de index.html (login) y app.html (CRUD) */
+
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --fondo: #f1f5f9;
+  --texto: #1e293b;
+  --gris: #64748b;
+  --borde: #cbd5e1;
+  --rojo: #dc2626;
+  --verde: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* sin esto, los elementos con "hidden" se siguen viendo cuando tienen display propio */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* ---------- formularios ---------- */
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--texto);
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: var(--azul);
+}
+
+/* el campo que tiene error se marca en rojo */
+.con-error {
+  border-color: var(--rojo) !important;
+}
+
+/* el mensaje de error de cada campo, debajo del input */
+.error {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--rojo);
+}
+
+.ayuda {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--gris);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+/* ---------- botones ---------- */
+
+.boton {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: var(--azul);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--azul-oscuro);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boton-gris {
+  color: var(--texto);
+  background: #e2e8f0;
+}
+
+.boton-gris:hover {
+  background: #cbd5e1;
+}
+
+.boton-rojo {
+  background: var(--rojo);
+}
+
+.boton-rojo:hover {
+  background: #b91c1c;
+}
+
+.boton-ancho {
+  width: 100%;
+}
+
+.boton-chico {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.botones {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ---------- mensajes generales ---------- */
+
+.mensaje {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+}
+
+.mensaje-ok {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.mensaje-error {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+/* ---------- página de login ---------- */
+
+.pagina-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.caja-login {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+}
+
+.caja-login h1 {
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.subtitulo {
+  margin: 0.4rem 0 1.5rem;
+  text-align: center;
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+
+.pestanas {
+  display: flex;
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.pestana {
+  flex: 1;
+  padding: 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gris);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+}
+
+.pestana.activa {
+  color: var(--azul);
+  border-bottom-color: var(--azul);
+}
+
+/* ---------- página de tareas ---------- */
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  color: white;
+  background: #1e3a8a;
+}
+
+.barra h1 {
+  font-size: 1.3rem;
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.usuario {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.contenedor {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.tarjeta {
+  padding: 1.3rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.tarjeta h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.encabezado-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.encabezado-lista h2 {
+  margin-bottom: 0;
+}
+
+.encabezado-lista select {
+  width: auto;
+}
+
+.contador {
+  font-size: 0.95rem;
+  font-weight: normal;
+  color: var(--gris);
+}
+
+.vacio {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--gris);
+}
+
+/* ---------- cada tarea ---------- */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tarea:last-child {
+  border-bottom: none;
+}
+
+.tarea input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  cursor: pointer;
+}
+
+.cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.tarea h3 {
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.tarea.completada h3 {
+  color: var(--gris);
+  text-decoration: line-through;
+}
+
+.descripcion {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+  word-break: break-word;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.etiqueta {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.prioridad-alta {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.prioridad-media {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.prioridad-baja {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.vencida {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ---------- pantallas chicas ---------- */
+
+@media (max-width: 800px) {
+  .columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .tarea {
+    flex-wrap: wrap;
+  }
+
+  .acciones {
+    width: 100%;
+    padding-left: 2rem;
+  }
+}

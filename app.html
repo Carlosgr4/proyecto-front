@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de tareas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="barra">
+    <h1>Gestor de tareas</h1>
+    <div class="sesion">
+      <span id="usuario-actual" class="usuario"></span>
+      <button type="button" id="btn-salir" class="boton boton-gris">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- mensajes generales: tarea creada, no tienes permiso, API apagada... -->
+    <p id="mensaje" class="mensaje" role="status" hidden></p>
+
+    <div class="columnas">
+
+      <!-- formulario para crear y editar (el mismo sirve para los dos) -->
+      <section class="tarjeta">
+        <h2 id="titulo-form">Nueva tarea</h2>
+
+        <!-- sin required ni maxlength a propósito: los errores los devuelve la API -->
+        <form id="form-tarea" novalidate>
+          <input type="hidden" id="tarea-id">
+
+          <div class="campo">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" placeholder="Ej: Entregar el taller">
+            <small class="error" data-error="titulo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Opcional"></textarea>
+            <small class="error" data-error="descripcion"></small>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label for="prioridad">Prioridad</label>
+              <select id="prioridad" name="prioridad">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+              <small class="error" data-error="prioridad"></small>
+            </div>
+
+            <div class="campo">
+              <label for="fecha_limite">Fecha límite</label>
+              <input type="date" id="fecha_limite" name="fecha_limite">
+              <small class="error" data-error="fecha_limite"></small>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="check">
+              <input type="checkbox" id="completada" name="completada">
+              Ya está completada
+            </label>
+            <small class="error" data-error="completada"></small>
+          </div>
+
+          <div class="botones">
+            <button type="submit" id="btn-guardar" class="boton">Guardar tarea</button>
+            <button type="button" id="btn-cancelar" class="boton boton-gris" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- lista de tareas -->
+      <section class="tarjeta">
+        <div class="encabezado-lista">
+          <h2>Lista de tareas <span id="contador" class="contador"></span></h2>
+          <select id="filtro" aria-label="Filtrar tareas">
+            <option value="todas">Todas</option>
+            <option value="pendientes">Pendientes</option>
+            <option value="completadas">Completadas</option>
+          </select>
+        </div>
+
+        <p id="aviso-lista" class="vacio">Cargando tareas...</p>
+        <ul id="lista-tareas" class="lista"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/tareas.js"></script>
+</body>
+</html>

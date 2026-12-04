@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de tareas - Iniciar sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+
+  <main class="caja-login">
+    <h1>Gestor de tareas</h1>
+    <p class="subtitulo">Inicia sesión o crea una cuenta para entrar</p>
+
+    <div class="pestanas">
+      <button type="button" id="ver-login" class="pestana activa">Iniciar sesión</button>
+      <button type="button" id="ver-registro" class="pestana">Crear cuenta</button>
+    </div>
+
+    <!-- aquí salen los mensajes generales (cuenta creada, clave incorrecta, API apagada...) -->
+    <p id="mensaje" class="mensaje" role="status" hidden></p>
+
+    <!-- novalidate: así el navegador no revisa nada y los errores los pone la API -->
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="login-email">Correo</label>
+        <input type="email" id="login-email" name="email" autocomplete="email">
+        <small class="error" data-error="email"></small>
+      </div>
+
+      <div class="campo">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="password" autocomplete="current-password">
+        <small class="error" data-error="password"></small>
+      </div>
+
+      <button type="submit" class="boton boton-ancho">Entrar</button>
+    </form>
+
+    <form id="form-registro" novalidate hidden>
+      <div class="campo">
+        <label for="registro-email">Correo</label>
+        <input type="email" id="registro-email" name="email" autocomplete="email">
+        <small class="error" data-error="email"></small>
+      </div>
+
+      <div class="campo">
+        <label for="registro-password">Contraseña</label>
+        <input type="password" id="registro-password" name="password" autocomplete="new-password">
+        <small class="ayuda">Mínimo 6 caracteres</small>
+        <small class="error" data-error="password"></small>
+      </div>
+
+      <button type="submit" class="boton boton-ancho">Crear cuenta</button>
+    </form>
+  </main>
+
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>
