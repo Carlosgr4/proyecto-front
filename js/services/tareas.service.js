@@ -1,15 +1,16 @@
 // tareas.service.js - los 6 endpoints del CRUD de tareas.
-// Los que cambian datos mandan el token en el header Authorization (conToken: true).
+// Todos mandan el token en el header Authorization (conToken: true): cada usuario
+// ve solo sus tareas, así que la API necesita saber quién está pidiendo.
 import { pedir } from "./api.js";
 
 // GET /tareas
 export function listarTareas() {
-  return pedir("/tareas");
+  return pedir("/tareas", { conToken: true });
 }
 
 // GET /tareas/:id
 export function obtenerTarea(id) {
-  return pedir(`/tareas/${id}`);
+  return pedir(`/tareas/${id}`, { conToken: true });
 }
 
 // POST /tareas
